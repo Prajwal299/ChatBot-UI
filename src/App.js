@@ -2,8 +2,10 @@ import React from "react";
 import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom";
 import Chatbot from "./components/Chatbot";
 import AdminDashboard from "./components/AdminDashboard";
+import ContactInfo from "./components/ContactInfo";
 import "./App.css";
 
+// ✅ Home Component
 function Home() {
   return (
     <div className="App">
@@ -52,14 +54,16 @@ function Home() {
   );
 }
 
+// ✅ App Component
 function App() {
   return (
     <Router>
-      {/* Simple Navigation */}
+      {/* Navigation */}
       <nav className="navbar">
         <div className="container">
           <Link to="/">Home</Link>
           <Link to="/admin">Admin</Link>
+          <Link to="/contact">Contact</Link> 
         </div>
       </nav>
 
@@ -67,6 +71,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/admin" element={<AdminDashboard />} />
+        <Route path="/contact" element={<ContactInfo />} />
       </Routes>
     </Router>
   );
